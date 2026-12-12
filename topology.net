@@ -1,0 +1,236 @@
+autostart = False
+version = 0.8.6
+[127.0.0.1:7202]
+    workingdir = c:\users\zaidb\appdata\local\temp\GNS3_h0_2vw\working
+    udp = 10201
+    [[7200]]
+        image = C:\Users\zaidb\Downloads\GNS3\c7200-a3jk9s-mz.124-25g.image
+        sparsemem = True
+        ghostios = True
+    [[ROUTER R5]]
+        console = 2105
+        aux = 2505
+        slot1 = PA-2FE-TX
+        f1/0 = SW2 3
+        f1/1 = SW1 3
+        slot2 = PA-2FE-TX
+        f2/0 = R6 f1/0
+        cnfg = configs\R5.cfg
+        x = 4.0
+        y = -145.0
+        z = 1.0
+    [[ROUTER R6]]
+        console = 2106
+        aux = 2506
+        slot1 = PA-2FE-TX
+        f1/0 = R5 f2/0
+        cnfg = configs\R6.cfg
+        x = 0.0
+        y = -405.0
+        z = 1.0
+[127.0.0.1:7200]
+    workingdir = c:\users\zaidb\appdata\local\temp\GNS3_h0_2vw\working
+    udp = 10001
+    [[7200]]
+        image = C:\Users\zaidb\Downloads\GNS3\c7200-a3jk9s-mz.124-25g.image
+        sparsemem = True
+        ghostios = True
+    [[ROUTER R1]]
+        console = 2101
+        aux = 2501
+        slot1 = PA-2FE-TX
+        f1/0 = SW1 1
+        cnfg = configs\R1.cfg
+        x = -616.0
+        y = 283.0
+        z = 1.0
+    [[ROUTER R2]]
+        console = 2102
+        aux = 2502
+        slot1 = PA-2FE-TX
+        f1/0 = SW1 2
+        cnfg = configs\R2.cfg
+        x = -234.0
+        y = 287.0
+        z = 1.0
+    [[ETHSW SW1]]
+        1 = access 1 R1 f1/0
+        2 = access 1 R2 f1/0
+        3 = access 1 R5 f1/1
+        x = -416.5
+        y = 76.0
+        z = 1.0
+        hx = 23.0
+        hy = -25.0
+[127.0.0.1:7201]
+    workingdir = c:\users\zaidb\appdata\local\temp\GNS3_h0_2vw\working
+    udp = 10101
+    [[7200]]
+        image = C:\Users\zaidb\Downloads\GNS3\c7200-a3jk9s-mz.124-25g.image
+        sparsemem = True
+        ghostios = True
+    [[ROUTER R4]]
+        console = 2104
+        aux = 2504
+        slot1 = PA-2FE-TX
+        f1/0 = SW2 2
+        cnfg = configs\R4.cfg
+        x = 659.0
+        y = 258.0
+        z = 1.0
+    [[ROUTER R3]]
+        console = 2103
+        aux = 2503
+        slot1 = PA-2FE-TX
+        f1/0 = SW2 1
+        cnfg = configs\R3.cfg
+        x = 312.0
+        y = 261.0
+        z = 1.0
+    [[ETHSW SW2]]
+        1 = access 1 R3 f1/0
+        2 = access 1 R4 f1/0
+        3 = access 1 R5 f1/0
+        x = 437.5
+        y = 83.0
+        z = 1.0
+[GNS3-DATA]
+    configs = configs
+    [[NOTE 1]]
+        text = "11.0.0.2/30"
+        x = 49.0
+        y = -359.5
+    [[NOTE 2]]
+        text = "11.0.0.1/30"
+        x = 60.0
+        y = -172.5
+    [[NOTE 3]]
+        text = "11.0.0.0/30"
+        x = 41.0
+        y = -272.5
+    [[NOTE 4]]
+        text = "10.0.0.5/8"
+        x = -204.0
+        y = -79.5
+    [[NOTE 5]]
+        text = "10.0.0.2/8"
+        x = -276.0
+        y = 181.5
+    [[NOTE 6]]
+        text = "10.0.0.1/8"
+        x = -626.0
+        y = 187.5
+    [[NOTE 7]]
+        text = "192.168.25.5/24"
+        x = 175.0
+        y = -79.5
+    [[NOTE 8]]
+        text = "192.168.25.3/24"
+        x = 267.0
+        y = 142.5
+    [[NOTE 9]]
+        text = "192.168.25.4/24"
+        x = 594.0
+        y = 142.5
+    [[NOTE 10]]
+        text = "192.168.25.0/24"
+        x = 478.0
+        y = -17.5
+    [[NOTE 11]]
+        text = "10.0.0.0/8"
+        x = -421.0
+        y = -18.5
+    [[NOTE 12]]
+        text = "4.4.4.4/24"
+        x = -14.0
+        y = -460.5
+    [[NOTE 13]]
+        text = "PAT"
+        x = 337.0
+        y = -15.5
+    [[NOTE 14]]
+        text = "DNAT"
+        x = -602.0
+        y = -24.5
+    [[NOTE 15]]
+        text = "3"
+        x = -18.1453225773
+        y = -7.14968259669
+        interface = SW2 3
+    [[NOTE 16]]
+        text = "2"
+        x = 66.3324580558
+        y = 41.4825338269
+        interface = SW2 2
+    [[NOTE 17]]
+        text = "1"
+        x = 12.6574204721
+        y = 48.8362080714
+        interface = SW2 1
+    [[NOTE 18]]
+        text = "3"
+        x = 71.0705231802
+        y = -2.29584326254
+        interface = SW1 3
+    [[NOTE 19]]
+        text = "2"
+        x = 61.0375352856
+        y = 46.7869175387
+        interface = SW1 2
+    [[NOTE 20]]
+        text = "1"
+        x = 7.97509970522
+        y = 45.0237810039
+        interface = SW1 1
+    [[NOTE 21]]
+        text = "f1/0"
+        x = -25.3846881983
+        y = 42.9952671123
+        interface = R6 f1/0
+    [[NOTE 22]]
+        text = "f2/0"
+        x = -31.6153118017
+        y = -26.9952671123
+        interface = R5 f2/0
+    [[NOTE 23]]
+        text = "f1/1"
+        x = -22.5705231802
+        y = 45.2958432625
+        interface = R5 f1/1
+    [[NOTE 24]]
+        text = "f1/0"
+        x = 55.6453225773
+        y = 43.1496825967
+        interface = R5 f1/0
+    [[NOTE 25]]
+        text = "f1/0"
+        x = -50.8324580558
+        y = -18.4825338269
+        interface = R4 f1/0
+    [[NOTE 26]]
+        text = "f1/0"
+        x = 60.8425795279
+        y = -21.8362080714
+        interface = R3 f1/0
+    [[NOTE 27]]
+        text = "f1/0"
+        x = -42.5375352856
+        y = -21.7869175387
+        interface = R2 f1/0
+    [[NOTE 28]]
+        text = "f1/0"
+        x = 60.5249002948
+        y = -7.0237810039
+        interface = R1 f1/0
+    [[SHAPE 1]]
+        type = rectangle
+        x = 264.0
+        y = 17.0
+        width = 498.0
+        height = 324.0
+    [[SHAPE 2]]
+        type = rectangle
+        x = -653.0
+        y = 11.0
+        width = 558.0
+        height = 360.0
